@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Password Generator</title>
+
+<style>
+    body{
+        background:#aa5c5c;
+        font-family:Arial, Helvetica, sans-serif;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        height:100vh;
+        color:white;
+        margin:0;
+    }
+    .container{
+        background:#1A1A1A;
+        width:350px;
+        padding:25px;
+        border-radius:12px;
+        box-shadow:0 0 25px rgba(255,255,255,0.07);
+    }
+    h2{text-align:center;margin-top:0}
+    .output{
+        background:#0a0a0a;
+        width:100%;
+        padding:12px;
+        font-size:18px;
+        border-radius:8px;
+        word-wrap:break-word;
+        border:1px solid #333;
+        margin-bottom:10px;
+    }
+    .controls label{
+        display:flex;
+        justify-content:space-between;
+        margin:8px 0;
+        font-size:14px;
+    }
+    input[type="range"]{ width:170px; }
+    button{
+        width:100%;
+        margin-top:15px;
+        padding:12px;
+        font-size:15px;
+        border:none;
+        border-radius:7px;
+        cursor:pointer;
+        background:#00A8E8;
+        color:white;
+        font-weight:bold;
+    }
+    button:hover{ background:#0086b6; }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Password Generator</h2>
+
+    <div class="output" id="passwordBox">Click generate ↓</div>
+
+    <div class="controls">
+        <label>
+            Length:
+            <input type="range" id="length" min="4" max="30" value="12">
+            <span id="lenValue">12</span>
+        </label>
+        <label> 
+            <input type="checkbox" id="lower" checked> Include Lowercase
+        </label>
+        <label>
+            <input type="checkbox" id="upper" checked> Include Uppercase
+        </label>
+        <label>
+            <input type="checkbox" id="numbers" checked> Include Numbers
+        </label>
+        <label>
+            <input type="checkbox" id="symbols"> Include Symbols
+        </label>
+    </div>
+
+    <button onclick="generate()">Generate Password</button>
+    <button onclick="copyPassword()" style="background:#22c55e;">Copy Password</button>
+</div>
+
+<script>
+const lowerChars = "abcdefghijklmnopqrstuvwxyz";
+const upperChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const numberChars = "0123456789";
+const symbolChars = "@#$%&*?";
+
+document.getElementById("length").addEventListener("input", ()=>{
+    document.getElementById("lenValue").innerText = 
+        document.getElementById("length").value;
+});
+
+function generate(){
+    let length = document.getElementById("length").value;
+    let characters = "";
+    if(document.getElementById("lower").checked) characters += lowerChars;
+    if(document.getElementById("upper").checked) characters += upperChars;
+    if(document.getElementById("numbers").checked) characters += numberChars;
+    if(document.getElementById("symbols").checked) characters += symbolChars;
+
+    if(characters === "") return alert("Select at least one option!");
+
+    let password = "";
+    for(let i = 0; i < length; i++){
+        let rand = Math.floor(Math.random() * characters.length);
+        password += characters[rand];
+    }
+
+    document.getElementById("passwordBox").innerText = password;
+}
+
+function copyPassword(){
+    let pwd = document.getElementById("passwordBox").innerText;
+    navigator.clipboard.writeText(pwd);
+    alert("Password Copied ✔");
+}
+</script>
+
+</body>
+</html>
